@@ -8,21 +8,26 @@ model:
   client: "claude-code"
   client_version: "2.1.126"
 date_started: "2026-05-04"
-date_completed: ""          # filled at run-end
+date_completed: "2026-05-04"
 orchestrator: "Fabio Mori (directing) + Claude Code session (executing)"
-evaluator: "separate Claude session, blind, no prior context"
+evaluator: "separate Claude session, blind, no prior context (run twice — once per rubric version)"
 
 skill_version: "v1.0"
-rubric_version: "v1.0"
+rubric_version: "v1.1"        # bumped mid-pilot — see deviations item 4 and findings.md
 protocol_version: "v1.0"
 problem_set_version: "v0.1"
 
-# Hashes computed at pre-registration time with `shasum -a 256`.
+# Hashes at pre-registration time were locked into the run-pre tag. The
+# rubric_md hash below is the v1.1 post-revision value; the v1.0 hash
+# (4a00b9acaa943795ad46bcfa681044fd3794fc2edd8e1e1ee887d9eb8c0cbcd2) is
+# preserved in the run-pre tag's metadata and in the rubric file's
+# changelog. All other inputs are unchanged from pre-registration.
 # Concatenation order for problems_dir: 01, 02, 03, 04, 05 (alphabetical;
 # README.md excluded as it is metadata, not a problem brief).
 hashes:
   skill_md: "c37850fa10821095d960e144864ddd72993fa673d58c77fe3abe8211c8a53f4d"
-  rubric_md: "4a00b9acaa943795ad46bcfa681044fd3794fc2edd8e1e1ee887d9eb8c0cbcd2"
+  rubric_md: "edad699b97dd5bd94fb712cd2893dc25f47a123a0d577c31cc3b5ab7091833e3"
+  rubric_md_v1_0_pre_revision: "4a00b9acaa943795ad46bcfa681044fd3794fc2edd8e1e1ee887d9eb8c0cbcd2"
   protocol_md: "f6ef454f6f0f9eeb971614fda7000dcfe3c5db99ca75d021758d104a2c5ea32e"
   problems_dir: "96d703fb112c7640d52535bde85141e27edae97e978844ca4d8a6ea7be444e54"
 
@@ -44,6 +49,21 @@ deviations_from_protocol: |
 
   3. Replicates. n=1 per cell (exploratory). No within-cell replication
      in this pilot. Variance in subject output is therefore not measured.
+
+  4. Rubric revised mid-pilot. The rubric was bumped from v1.0 to v1.1
+     after the first blind evaluation surfaced a "honest refusal vs
+     confident fabrication" gap. Both v1.0 and v1.1 evaluations were
+     performed (with re-randomised X/Y/Z mapping between passes; the
+     v1.1 evaluator had no prior context). The v1.1 scoring is
+     canonical going forward; the v1.0 scoring is preserved in the
+     run's evaluation.md for the original record. This bump violates
+     the strict pre-registration of inputs but is the explicit point
+     of the pilot — to surface methodology failures before the full
+     run. The rubric change is therefore expected and documented; it
+     is not a silent retrofit. The pre-registration tag
+     (run-2026-05-claude-opus-4-7-pre) captures the v1.0 state for
+     audit; the final tag (run-2026-05-claude-opus-4-7-final) captures
+     the v1.1 state.
 
 notes: |
   Why Problem 04 first: it is the control case in the study design. The

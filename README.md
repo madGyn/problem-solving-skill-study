@@ -74,9 +74,16 @@ problem sets are welcome and will be cross-linked here.
 
 ## Status
 
-Draft scaffold. First run not yet executed. Skill not yet authored.
-This README and the `test-problems/` set are the most important artefacts to
-critique at this stage — before any data is collected.
+Pilot run completed: **Problem 04** only (the control case), claude-opus-4-7,
+rubric **v1.1**. The pilot's first evaluation surfaced a "honest refusal vs
+confident fabrication" gap in rubric v1.0; the rubric was bumped to v1.1 and
+the pilot re-evaluated under the new rubric. Under v1.1: A=18, B=16, C=23.
+Δ(C–B) = +7. Skill mechanism distinguishable from inline framework
+presentation on the control case. Generalisability untested at this point —
+the remaining four problems are not yet executed.
+
+See `runs/2026-05-claude-opus-4-7/findings.md` for the pilot's headline,
+threats to validity, and implications for the next run.
 
 ## Author notes on publication
 

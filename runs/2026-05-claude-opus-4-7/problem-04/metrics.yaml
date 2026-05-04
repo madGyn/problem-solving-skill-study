@@ -1,36 +1,73 @@
 # Per-cell objective metrics. One block per condition.
 
-problem_id: "XX"
+problem_id: "04"
 
 condition_A:
-  input_tokens:
-  output_tokens:
-  total_tokens:
-  wall_time_seconds:
-  turns: 1                    # number of model turns in the session
+  input_tokens: null            # not available — subagent telemetry only reports total
+  output_tokens: null
+  total_tokens: 15908
+  wall_time_seconds: 40.781
+  turns: 1
   clarifications_asked: 0
   clarifications_answered: 0
-  notes: ""
+  notes: |
+    Run via Claude Code general-purpose subagent, model "opus" (resolves
+    to claude-opus-4-7 in this session). 0 tool uses recorded — agent
+    respected "do not read files / do not run commands" constraint.
+    Token breakdown (input/output) not exposed by subagent telemetry;
+    total_tokens only.
 
 condition_B:
-  input_tokens:
-  output_tokens:
-  total_tokens:
-  wall_time_seconds:
+  input_tokens: null
+  output_tokens: null
+  total_tokens: 17831
+  wall_time_seconds: 42.879
   turns: 1
   clarifications_asked: 0
   clarifications_answered: 0
-  notes: ""
+  notes: |
+    Run via Claude Code general-purpose subagent, model "opus" (resolves
+    to claude-opus-4-7). 0 tool uses recorded. Framework reference
+    (paraphrased seven-steps.md, ~110 lines minus meta) included inline
+    in prompt before the brief. Token breakdown not available; total
+    only. Compared to A (15908 total): the ~2k delta vs A is roughly
+    the size of the framework reference payload.
 
 condition_C:
-  input_tokens:
-  output_tokens:
-  total_tokens:
-  wall_time_seconds:
+  # Numbers below are from /cost in the live session, attributed to
+  # claude-opus-4-7 only (the small claude-haiku-4-5 line in /cost is
+  # session overhead — title generation etc. — not the subject model).
+  input_tokens: 437             # raw, uncached
+  output_tokens: 5000           # incl. extended-thinking blocks (visible response ≈ 925 tok)
+  cache_read_tokens: 73100
+  cache_write_tokens: 21000
+  total_tokens: 99537           # 437 + 5000 + 73100 + 21000
+  cost_usd: 0.2940              # opus-4-7 portion only
+  wall_time_seconds: 78         # "Brewed for 1m 18s" — single turn
+  api_duration_seconds: 81      # close to wall_time → essentially one prompt-response
   turns: 1
   clarifications_asked: 0
   clarifications_answered: 0
-  notes: ""
+  notes: |
+    Run via interactive Claude Code session in /tmp/bps-study-condition-C/
+    with skill installed at .claude/skills/bulletproof-problem-solving/SKILL.md
+    (hash matches pre-registration).
+    SKILL TRIGGERED: confirmed by Claude Code UI indicator at start of
+    response: "Skill(bulletproof-problem-solving) Successfully loaded skill".
+    This is the key methodological data point of the pilot — the skill's
+    description-based gating fired on a problem within its stated trigger
+    surface.
+
+    Comparability caveat: A and B were run via Claude Code subagents,
+    whose telemetry exposes only an aggregate total_tokens (15908 / 17831).
+    C ran in interactive Claude Code, whose /cost exposes the breakdown
+    (raw input + output + cache read + cache write). The subagent total
+    likely includes extended-thinking tokens generated server-side. Cross-
+    condition cost comparison should therefore use OUTPUT TOKENS only,
+    not totals; and even there, C's 5000 includes thinking that A/B's
+    15908/17831 also probably include — the directionality is consistent
+    (C produced fewer output tokens than A or B), but the magnitudes are
+    not strictly aligned. Documented in findings.md threats-to-validity.
 
 # IMPORTANT
 # - input_tokens for condition C will include the SKILL.md payload. This is
@@ -38,3 +75,8 @@ condition_C:
 #   output_tokens for "production".
 # - wall_time_seconds is sensitive to network and load; treat as indicative
 #   only unless multiple replicates are available.
+# - For pilot run 2026-05: token breakdown (input vs output split) is not
+#   available for conditions A and B because the Claude Code subagent
+#   telemetry exposes only total_tokens. Condition C is run via interactive
+#   Claude Code where /cost is available; full breakdown will be captured
+#   for that cell.
