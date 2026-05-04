@@ -32,11 +32,13 @@ hashes:
   problems_dir: "96d703fb112c7640d52535bde85141e27edae97e978844ca4d8a6ea7be444e54"
 
 deviations_from_protocol: |
-  1. Scope. This is a PILOT run on Problem 04 only (charting library
-     selection — the control case). Problems 01, 02, 03, 05 are not
-     executed in this run. If the pilot loop functions correctly, a
-     follow-up run will cover the remaining four problems and will be
-     tagged separately. Pre-registration is therefore for problem 04 only.
+  1. Scope. This run started as a PILOT on Problem 04 (control case)
+     and was EXTENDED to all 5 problems after the pilot loop validated.
+     Problem 04 was scored under v1.0 first (preserved in
+     problem-04/evaluation.md, "Pass 1") and again under v1.1 ("Pass 2");
+     v1.1 is canonical going forward. Problems 01, 02, 03, 05 were
+     scored once each under v1.1 with re-randomised X/Y/Z mapping per
+     problem.
 
   2. Orchestrator. The PROTOCOL defines orchestrator as "the human (or an
      instance of Claude in a separate, evaluator session) that runs the

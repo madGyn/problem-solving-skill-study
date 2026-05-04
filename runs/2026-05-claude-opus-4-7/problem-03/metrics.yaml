@@ -1,0 +1,52 @@
+# Per-cell objective metrics. One block per condition.
+
+problem_id: "03"
+
+condition_A:
+  input_tokens: null
+  output_tokens: null
+  total_tokens: 15710
+  wall_time_seconds: 40.152
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Subagent, model "opus" → claude-opus-4-7. 0 tool uses.
+
+condition_B:
+  input_tokens: null
+  output_tokens: null
+  total_tokens: 16336
+  wall_time_seconds: 41.552
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Subagent + paraphrased seven-steps reference inline. 0 tool uses.
+    Δ vs A: +626 total tokens.
+
+condition_C:
+  # /cost (opus-4-7 attribution).
+  input_tokens: 437
+  output_tokens: 4600
+  cache_read_tokens: 72900
+  cache_write_tokens: 20800
+  total_tokens: 98737
+  cost_usd: 0.2842
+  wall_time_seconds: 80         # "Worked for 1m 20s"
+  api_duration_seconds: 82
+  session_wall_seconds: 97
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Interactive Claude Code, skill v1.0 confirmed loaded. Output 4.6k
+    tokens. Cost profile within 4% of P01/P02 — the cache layer
+    dominates and remains stable across problems regardless of brief
+    complexity. UI label changed from "Brewed for" to "Worked for"
+    in this session (no semantic difference; cosmetic UI variation).
+
+# IMPORTANT
+# - input_tokens for condition C will include the SKILL.md payload.
+# - Conditions A and B run via subagents (total_tokens only); C runs via
+#   interactive Claude Code (full breakdown via /cost).

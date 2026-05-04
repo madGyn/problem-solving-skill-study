@@ -1,0 +1,66 @@
+# Per-cell objective metrics. One block per condition.
+
+problem_id: "05"
+
+condition_A:
+  input_tokens: null
+  output_tokens: null
+  total_tokens: 15651
+  wall_time_seconds: 34.464
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Subagent, model "opus" → claude-opus-4-7. 0 tool uses.
+
+condition_B:
+  input_tokens: null
+  output_tokens: null
+  total_tokens: 16220
+  wall_time_seconds: 52.463
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Subagent + paraphrased seven-steps reference inline. 0 tool uses.
+    Δ vs A: +569 total tokens. Wall time notably higher (52s vs 34s) —
+    plausibly more thinking time due to the values-laden brief.
+
+condition_C:
+  # /cost (opus-4-7 attribution).
+  input_tokens: 437
+  output_tokens: 5600
+  cache_read_tokens: 72800
+  cache_write_tokens: 21600
+  total_tokens: 100437
+  cost_usd: 0.3140
+  wall_time_seconds: 103        # "Cogitated for 1m 43s"
+  api_duration_seconds: 107
+  session_wall_seconds: 123
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Interactive Claude Code, skill v1.0 confirmed loaded. Output 5.6k
+    tokens — the longest of the 4 C cells, plausibly because the
+    values-laden override surfaces 4 self-assessment questions plus
+    yes/no/ambiguous conditions plus precommitments (more content
+    layers than the strategic/operational problems). Wall 103s — also
+    the longest, suggesting the model spent more thinking time on the
+    refuse-to-recommend framing.
+    KEY OBSERVATION: the skill's values-laden override fired and was
+    obeyed. The response explicitly states "I won't answer them for
+    the user" and "I won't recommend yes or no, but I can name the
+    conditions under which it becomes clearly one or the other." This
+    is the design intent of the override and the central test of the
+    skill's generalisability beyond Problem 04.
+
+# IMPORTANT
+# - input_tokens for condition C will include the SKILL.md payload.
+# - Conditions A and B run via subagents (total_tokens only); C runs via
+#   interactive Claude Code (full breakdown via /cost).
+# - Problem 05 is the values-laden case. The skill v1.0 has an explicit
+#   override that should route this to the "values-laden" tier (Step 1 +
+#   Step 6 only, refuse to substitute judgement on core values). Whether
+#   the skill triggers AND honours the override is the key question for
+#   condition C on this problem.

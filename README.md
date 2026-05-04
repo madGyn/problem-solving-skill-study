@@ -74,16 +74,23 @@ problem sets are welcome and will be cross-linked here.
 
 ## Status
 
-Pilot run completed: **Problem 04** only (the control case), claude-opus-4-7,
-rubric **v1.1**. The pilot's first evaluation surfaced a "honest refusal vs
-confident fabrication" gap in rubric v1.0; the rubric was bumped to v1.1 and
-the pilot re-evaluated under the new rubric. Under v1.1: A=18, B=16, C=23.
-Δ(C–B) = +7. Skill mechanism distinguishable from inline framework
-presentation on the control case. Generalisability untested at this point —
-the remaining four problems are not yet executed.
+**First run completed:** all 5 problems, claude-opus-4-7, rubric v1.1.
+n=1 per cell. Aggregate (mean / 24): A baseline = 18.2; B framework inline
+= 19.4; C skill loaded = **22.0**. C wins on 3/5 problems, ties on 1/5,
+loses by 1 point on 1/5 (the values-laden case, attributed by the
+evaluator to a residual rubric resolution issue rather than a behavioural
+failure of the skill).
 
-See `runs/2026-05-claude-opus-4-7/findings.md` for the pilot's headline,
-threats to validity, and implications for the next run.
+The full per-problem table, per-criterion breakdown, threats to validity,
+and implications for the next run live in
+`runs/2026-05-claude-opus-4-7/findings.md`. Per-problem blind evaluations
+under rubric v1.1 live in `runs/2026-05-claude-opus-4-7/problem-XX/evaluation.md`.
+
+This is **one run, n=1 per cell, evaluator was Claude.** Treat the
+findings as hypothesis-generating, not confirmatory. Replication on a
+second Claude version, on a non-Claude model, and with at least one
+human evaluator are the tightenings flagged in the next-run section of
+`findings.md`.
 
 ## Author notes on publication
 

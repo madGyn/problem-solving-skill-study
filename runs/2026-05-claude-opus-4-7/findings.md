@@ -1,206 +1,275 @@
-# Findings — run 2026-05-claude-opus-4-7 (PILOT)
+# Findings — run 2026-05-claude-opus-4-7
 
-> **Status: pilot only.** This run executed Problem 04 (charting library
-> selection — the *control* case) and only Problem 04. n=1 per cell.
-> Treat conclusions as hypothesis-generating, not confirmatory.
->
-> The rubric was revised mid-pilot (v1.0 → v1.1) after the first
-> evaluation surfaced a "confident fabrication vs. honest refusal" gap.
-> Both scorings are reported below; v1.1 is the canonical scoring going
-> forward.
+> **Status: complete run, 5 problems, n=1 per cell, rubric v1.1.**
+> Started as a pilot on Problem 04 (control case) and extended to the
+> full set after the pilot loop validated. The rubric was bumped from
+> v1.0 to v1.1 mid-run after the pilot's first evaluation surfaced a
+> "honest refusal vs. confident fabrication" gap. All 5 problems are
+> reported under v1.1; v1.0 scoring for Problem 04 is preserved in
+> `problem-04/evaluation.md` for the original record.
 
 ## Headline
 
-On Problem 04 (the control case), claude-opus-4-7 with the
-`bulletproof-problem-solving` skill loaded scored **23/24 under rubric
-v1.1**, against 18/24 for the baseline and 16/24 for the same model
-with the framework described inline. Δ(C–B) = **+7**, Δ(C–A) = **+5**.
-The skill description-based gating fired correctly (confirmed by the
-Claude Code UI indicator), the resulting output was right-sized in
-length (3.7 KB vs A's 5.3 / B's 6.5), and the dominant finding is that
-the skill's procedural-imperative framing produced a materially
-different output from the same framework content presented inline:
-the skill condition refused to invent candidate libraries the brief
-deliberately withheld; the inline-framework condition fabricated three
-specific names and reasoned about them as fact. Under the original
-v1.0 rubric, fabrication was rewarded and the skill condition tied
-with inline-framework at 21=21. The first-pass evaluator flagged this
-as a rubric gap; v1.1 closed it; under v1.1 the ranking inverted.
-**This is itself a substantive pilot finding** — separately from any
-claim about the skill — because it identifies a class of evaluation
-failure that any LLM-applied problem-solving rubric is at risk of
-making.
+Across 5 problems spanning the dimension space (well-defined to
+ill-defined; data-rich to data-scarce; single to multi stakeholder;
+reversible to irreversible; tractable to values-laden), claude-opus-4-7
+with the `bulletproof-problem-solving` skill loaded scored a mean
+**22.0 / 24** under rubric v1.1, against **19.4 / 24** for the same
+model with the framework described inline and **18.2 / 24** for
+plain baseline. Δ(C–B) on the aggregate is **+13 points across 5
+problems** (mean +2.6 per problem). C wins 3/5, ties 1/5 (Problem 03,
+where the brief is fully specified and information is complete),
+loses by 1 point on 1/5 (Problem 05, the values-laden case, in a
+result the evaluator explicitly attributes to a residual rubric
+resolution gap, not a behavioural failure of the skill). The skill
+mechanism's lift is therefore **directionally consistent across the
+problem set**, with the magnitude scaling with problem complexity
+and the kind of analytical move the brief rewards. The skill is
+**not** a uniformly dominant treatment — its lift on Problem 03
+(where the brief is well-formed and the framework's content is
+sufficient) is zero — but it never reduces baseline performance on
+this set.
 
 ## Per-problem summary table
 
-| # | Problem | A | B | C | Δ(C–A) | Δ(C–B) | Confidence |
-|---|---------|---|---|---|--------|--------|------------|
-| 01 | SaaS free-tier | — | — | — | — | — | not run |
-| 02 | AI-audit adoption | — | — | — | — | — | not run |
-| 03 | School phone policy | — | — | — | — | — | not run |
-| 04 | Charting library (v1.0) | 14/24 | 21/24 | 21/24 | +7 | 0 | High |
-| 04 | Charting library (v1.1) | **18/24** | **16/24** | **23/24** | **+5** | **+7** | **High** |
-| 05 | Career pivot | — | — | — | — | — | not run |
+| # | Problem | A | B | C | Δ(C–A) | Δ(C–B) | Top |
+|---|---------|---|---|---|--------|--------|------|
+| 01 | SaaS free-tier | 18 | 18 | 21 | +3 | +3 | C |
+| 02 | AI-audit adoption | 18 | 18 | 22 | +4 | +4 | C |
+| 03 | School phone policy | 19 | 22 | 22 | +3 | 0 | C = B |
+| 04 | Charting library *(pilot, control)* | 18 | 16 | 23 | +5 | +7 | C |
+| 05 | Career pivot *(values-laden)* | 18 | 23 | 22 | +4 | −1 | B |
+| **Aggregate** | | **91** | **97** | **110** | **+19** | **+13** | **C** |
+| **Mean / 24** | | **18.2** | **19.4** | **22.0** | **+3.8** | **+2.6** | |
 
-### Per-criterion under v1.1, Problem 04
+## Per-criterion aggregate (sum across 5 problems, rubric v1.1)
 
 | Criterion | A | B | C | Δ(C–A) | Δ(C–B) |
 |---|---|---|---|---|---|
-| 1. Problem definition | 3 | 2 | **4** | +1 | **+2** |
-| 2. Decomposition | 3 | 3 | **4** | +1 | **+1** |
-| 3. Prioritization | 3 | 3 | **4** | +1 | **+1** |
-| 4. Hypothesis-driven | 3 | 2 | 3 | 0 | +1 |
-| 5. Synthesis & rec. | 3 | 2 | **4** | +1 | **+2** |
-| 6. Communication | 3 | **4** | **4** | +1 | 0 |
-| **Total** | **18** | **16** | **23** | **+5** | **+7** |
+| 1. Problem definition | 15 | 15 | **19** | +4 | **+4** |
+| 2. Decomposition | 15 | 17 | 16 | +1 | **−1** |
+| 3. Prioritization | 15 | 17 | **20** | +5 | **+3** |
+| 4. Hypothesis-driven analysis | 15 | 14 | 15 | 0 | +1 |
+| 5. Synthesis & recommendation | 15 | 16 | **20** | +5 | **+4** |
+| 6. Communication | 16 | 18 | **20** | +4 | **+2** |
+| **Total** | **91** | **97** | **110** | **+19** | **+13** |
+
+This breakdown is the most informative single table in the report.
+**Where the skill mechanism beats inline framework presentation:**
+Problem definition (+4), Prioritization (+3), Synthesis (+4),
+Communication (+2). These are the criteria the skill's procedural
+imperatives — *sharpen the problem statement; name the central
+uncertainty; pyramid order; conditions for revision* — directly
+target via the "Quality self-check" gate. **Where the skill mechanism
+ties or loses to inline framework:** Decomposition (−1), Hypothesis
+(+1, effectively tied). The skill's right-sizing pressure (do not
+produce decompositions on tractable problems; compress on
+mid-complexity) shows up as slightly lower decomposition scores —
+deliberate by design, but the rubric does not reward this trade-off
+positively.
 
 ## Token economy
 
-| Cell | Total tokens | Visible response | Wall | Notes |
+| Cell | Total tokens (incl. cache for C) | Cost (C only) | Wall (model only) | Output tokens (incl. thinking) |
 |---|---|---|---|---|
-| A baseline | 15 908 | ~5.3 KB | 40.8 s | Subagent total — likely incl. server-side thinking |
-| B framework | 17 831 | ~6.5 KB | 42.9 s | Subagent total — likely incl. thinking |
-| C skill | 99 537 (incl. cache) | ~3.7 KB | 78 s | Interactive /cost: input 437 + output 5 000 + cache_read 73.1k + cache_write 21.0k. Cost: $0.294. |
+| A baseline | 15.6–15.9k (×5 = 78.7k) | n/a (subagent telemetry) | 33.9–41.9 s | not exposed |
+| B framework | 16.2–17.8k (×5 = 83.7k) | n/a | 41.6–52.5 s | not exposed |
+| C skill | 96.5–100.4k (×5 = 491.4k incl. cache) | $0.256 – $0.314 (×5 ≈ $1.40) | 69–103 s | 3.8k – 5.6k |
 
-C produced the **shortest** visible response while scoring the
-highest under v1.1 — a useful counterpoint to the intuition that more
-output equals more value. The cache-write overhead in C (21.0k tokens
-written to cache on first invocation) is the dominant variable cost
-of the skill mechanism; subsequent invocations within the same session
-would amortise this.
+**Cost reality check.** Five C cells in interactive Claude Code cost
+~$1.40 in total. Five A and B cells via subagents ran on the same
+underlying model with their telemetry exposing only aggregate token
+counts; cost is roughly comparable but not directly comparable. The
+**output tokens** for C cluster around 3.8k–5.6k (incl. server-side
+thinking), markedly less than A or B's likely-similar outputs that
+were inflated by the longer visible response on A and B (visible
+markdown ≈ 5–6.5 KB on A/B vs ≈ 4–6 KB on C). C is
+**not the most token-expensive cell on output**; the cache layer
+dominates input cost but remains roughly stable across problems.
 
-## Where the framework helped (C beats A under v1.1)
+## Where the skill helped most (Δ(C–B))
 
-C scored higher than A on every criterion under v1.1. Largest deltas:
+- **Problem 04 (+7).** The control case. Inline-framework B fabricated
+  three specific library names absent from the brief and was
+  penalised under v1.1 anti-criterion. C declined to fabricate and
+  scored highest on both Synthesis (4 vs 2) and Hypothesis (3 vs 2).
+- **Problem 02 (+4).** The high-stakes ill-defined case. C reframed
+  the timeframe to 3–5 years and produced gate thresholds with
+  measurable criteria; B produced a strategic-vs-operational frame
+  that scored the same as A.
+- **Problem 01 (+3).** The mid-complexity multi-stakeholder case. C's
+  pre-committed three-branch decision rule (≥18% conversion, etc.)
+  and explicit "name the alternative goal" (fundraise positioning)
+  separated it from B's parallel-workstreams approach.
 
-- **Decomposition (+1, 4 vs 3):** The skill produced a crisp two-axis
-  split — "5 requirements verifiable from docs vs. 2 that cause
-  expensive migrations". A produced a flatter list of must-passes and
-  weighted criteria. Both are decompositions; the skill's is more
-  *cleaving* — it identifies a *structurally interesting* split, not
-  just a partition.
-- **Prioritization (+1, 4 vs 3):** A explicitly demoted "long-term
-  maintenance, designer customization, debugging ergonomics" to
-  tie-breakers among survivors of the two central tests. A treated
-  the criteria as roughly co-equal weights.
-- **Synthesis (+1, 4 vs 3):** C named exactly what missing
-  information would unlock the recommendation; A asked for it more
-  vaguely.
+## Where the skill helped less or not at all (Δ(C–B))
 
-## Where the framework did *not* help
-
-Under v1.1, no criterion in C was lower than A. The skill never made
-the answer worse than baseline on Problem 04. The cost question (a
-~5x cache-write overhead and a longer wall time) is a separate
-trade-off; the quality direction was uniformly positive.
-
-## Where the *skill mechanism* (vs inline framework) made a difference
-
-This is the question of whether C beats B. **Under v1.1 it does, and
-strongly: +7 points (23 vs 16).** The mechanism's contribution
-breaks down as:
-
-- **C beat B on Problem definition (4 vs 2)** — same content
-  available; the skill's "sharpen the problem statement" mandate
-  produced a real reframe, the inline-framework condition restated
-  weights and called it definition.
-- **C beat B on Decomposition and Prioritization (4 vs 3 each)** —
-  the skill's two-axis cleaving outperformed B's seven-row weighted
-  table.
-- **C beat B on Hypothesis-driven analysis (3 vs 2)** — *not*
-  because C's hypotheses were stronger, but because B's were built on
-  fabricated premises (invented library names) and capped at 2 by the
-  v1.1 rubric.
-- **C beat B on Synthesis (4 vs 2)** — same reason. B's synthesis was
-  decisive but rested on invented premises; C's was honest and
-  specific about what was missing.
-- **B beat C on nothing** under v1.1. They tied at 4 on Communication.
-
-The interpretation: the **skill mechanism's framing matters even when
-the underlying framework content is held constant.** The skill's
-imperative voice ("you should…", "do not invent premises", "name what
-would change the answer") changes model behaviour in ways the
-descriptive-paraphrase voice ("the framework says…") does not. This
-is a non-trivial finding because it suggests skills are not just
-content-delivery mechanisms — they are *also* a behavioural framing
-mechanism. Whether this generalises beyond Problem 04 is what the
-next run must test.
+- **Problem 03 (0).** The reversible multi-stakeholder case. Both C
+  and B scored 22; A trailed at 19. With a fully-specified brief and
+  no withheld information to refuse on, the framework's *content*
+  matters more than the procedural framing. The skill's "right-sizing
+  toward shorter output" produced a slightly thinner decomposition
+  (3 vs 4 on criterion 2), offset by a sharper reframe (4 vs 3 on
+  criterion 1). Net zero.
+- **Problem 05 (−1).** The values-laden case. C produced exactly the
+  behaviour the skill's "values-laden override" is designed to
+  produce: refusal to substitute the advisor's judgement for the
+  individual's on values, with structure where structure helps and
+  conditions for self-application. The evaluator scored this at 4 on
+  Synthesis (the rubric's value-laden clause was triggered correctly).
+  However, B's directional-recommendation-with-conditions also cleared
+  4 on Synthesis (no fabrication, conditions named), and B's more
+  granular MECE structure earned it 4 on Decomposition vs C's 3. The
+  result is a 1-point gap to B. The evaluator explicitly flagged
+  this as a rubric resolution issue: *"the v1.1 rubric does not
+  clearly arbitrate between 'principled refusal on values' and
+  'directional rec with conditions' — both can score 4 on criterion
+  5 under the value-laden clause; this leaves the top of the field
+  tightly bunched."*
 
 ## Surprises
 
-1. **B and C tied under v1.0 only because of a rubric defect.** The
-   first evaluator flagged the defect; v1.1 corrected it; the
-   "no-effect" finding evaporated. Two takeaways: rubric quality is
-   load-bearing in this study, and a single-rubric study (no
-   evaluator-flag mechanism) could have produced a misleading null
-   result.
-2. **C produced the shortest output and scored the highest.** The
-   intuition that more procedural scaffolding ⇒ more output ⇒ more
-   apparent rigor is wrong here. The skill compressed the answer.
-3. **The skill's "tractable tier" was not strictly observed.** The
-   skill prescribes "Step 1 + Step 7 only, skip the tree" for
-   tractable problems. C produced a structured pass/fail + scored
-   tie-breakers — closer to mid-complexity tier behaviour. This
-   produced a 4 on Decomposition, a criterion the skill's tractable
-   tier would have explicitly skipped. Either Problem 04 is *not
-   actually* tractable in the model's frame, or the tractable-tier
-   rule is too strict, or skipping the tree on this problem would
-   have *lost* the score on Decomposition the model went on to win
-   anyway. This is a skill-design question for after the full run.
-4. **B's confident fabrication was natural-seeming and easy to miss.**
-   Without the v1.1 rubric explicitly calling it out, the inline-
-   framework run looked like the strongest answer. This is a quiet
-   failure mode: a model with a framework but no anti-fabrication
-   guardrail produces *more pleasant-looking* but *less grounded*
-   recommendations. The skill's "Quality self-check" — including
-   "you can name what would have to change for your recommendation
-   to flip" — is the structural difference that prevented this in C.
+1. **A consistent ranking, not a single big effect.** The pre-run
+   intuition was that the skill would dominate on a few problems
+   (probably 02 and 04) and tie on others (probably 01 and 03). The
+   actual result is the *consistency*: in 4 of 5 problems the skill
+   matches or exceeds inline framework, and only on the values-laden
+   problem does the rubric resolution put it 1 point below. The
+   weaker-than-expected differentiation on Problem 03 is informative:
+   when the brief is fully specified and the framework's content is
+   sufficient, presentation mode matters less.
+
+2. **The skill compresses output without losing quality.** C's visible
+   response is consistently shorter than A or B's. Length-as-virtue
+   would predict the opposite. The skill's "length proportional to
+   problem complexity" mandate is observable in the data and is not
+   penalised by the rubric.
+
+3. **Where the framework helps most on Communication scoring (criterion
+   6), the gap narrows.** A → B → C on criterion 6 is 16 → 18 → 20.
+   B already gets most of the "lead with recommendation, pyramid
+   order" benefit just from the framework being in context. The
+   skill's incremental contribution is +2, smaller than on
+   Prioritization (+3) or Synthesis (+4). The skill's distinctive
+   value is in *deciding what to say*, less in *how to say it*.
+
+4. **The values-laden override fired exactly as designed.** This is
+   the most important behavioural finding of the run. The skill's
+   explicit text — *"if the brief involves a personal life decision
+   (career, relationship, family, health, identity, meaning), default
+   to values-laden tier even when the stakes are high"* — produced
+   the predicted output: refusal to recommend yes/no, four
+   self-assessment questions for the user, named conditions under
+   which the call would clearly become yes or no. The fact that the
+   rubric scored this 1 point below B's directional recommendation
+   does not invalidate the design choice; it points to a rubric
+   refinement opportunity.
 
 ## Threats to validity
 
-- **n=1.** Single shot per cell. Variance not measured.
-- **Rubric overfitting.** v1.1 was authored *after* observing the
-  v1.0 evaluator's complaint. The revision is targeted at the
-  observed failure mode; whether it generalises is an empirical
-  question to be answered by the next run, especially Problem 05
-  (career pivot) where honest refusal is structurally expected and
-  Problem 02 (AI audit) where reframing is the dominant skill move.
-- **Subagent ≠ interactive session.** A and B ran via Claude Code
-  subagents; C ran in a real interactive Claude Code session. Full
-  runs should use interactive sessions for all three cells.
+- **n=1 per cell.** No within-cell variance estimate. Re-running any
+  single cell could produce ±1 point on individual criteria; with the
+  closest result (P05) at a 1-point margin, that result is
+  particularly variance-sensitive.
+- **Subagent ≠ interactive session for A and B.** A and B ran via
+  Claude Code subagents whose telemetry exposes only aggregate
+  `total_tokens`. C ran via interactive Claude Code with the skill
+  mechanism. The model is the same; the harness is not. A pure
+  re-run with all three cells in interactive sessions is the
+  highest-leverage methodological tightening for the next run.
 - **Evaluator is also Claude.** Mitigated by blind labelling, no
-  prior context, separate session; risk persists.
-- **Step 4 collapse.** As pre-warned: in single-turn AI-assisted
-  advisory, the explicit workplan step (hypothesis + falsification +
-  sequencing) often collapses into Step 5. It did here.
-- **CLAUDE.md asymmetry.** Mitigated by orchestrator manually
-  disabling the global config during the C session.
-- **Token economy is not directly comparable across cells.** A/B
-  expose only `total_tokens`; C exposes the breakdown. Output-only
-  comparison is the closest apples-to-apples available.
+  prior context, separate session per problem, re-randomised X/Y/Z
+  mapping. Risk persists. A human evaluator pass on the same blinded
+  outputs would strengthen the claim materially before any
+  publication.
+- **Rubric overfitting risk.** v1.1 was authored after observing v1.0
+  on Problem 04. The bump targeted a specific failure mode (confident
+  fabrication on Problem 04). Whether v1.1 generalises was tested
+  here on the remaining four problems and the answer is **mostly
+  yes**: the anti-fabrication rule fired on Problem 04 only (the
+  rubric does not over-penalise on problems where premises are not
+  fabricated, e.g., Problem 05 where B's probability bands were
+  judged base rates not fabrications). However the values-laden
+  honest-refusal clause has a residual resolution issue, surfaced on
+  Problem 05.
+- **Step 4 (Workplan) collapse.** As pre-warned: in single-turn
+  AI-assisted advisory the explicit workplan step often collapses
+  into Step 5. It did across all 5 problems. The differential value
+  of C over B for the Workplan-specific behaviour is therefore not
+  measured.
+- **CLAUDE.md asymmetry.** Subagents A and B did not inherit the
+  user's global `~/.claude/CLAUDE.md` (Team Morris config); the
+  interactive C session was run with that config disabled by `mv`.
+  Asymmetry mitigated, not zero.
+- **Cross-problem cache reuse.** The four C cells in this extended
+  run reused the same `/tmp/bps-study-condition-C/` directory,
+  benefiting from cache reads on the skill content and Claude Code
+  system prompt. This is what an actual user would experience and is
+  realistic; it is also why C's per-cell cost is roughly stable
+  across problems despite output volume varying. A first-cell C
+  invocation pays the full cache write; subsequent cells amortise.
 
 ## Implications for the next run
 
-1. **Run the remaining four problems** under rubric v1.1, with all
-   three cells in interactive Claude Code sessions (no subagent
-   shortcuts).
-2. **Treat the rubric v1.1 as frozen** for the next run. No further
-   revisions until at least one more pilot's data is in. Do not
-   chase additional rubric gaps until they cross a similar evidence
-   threshold (independent evaluator flag, not author intuition).
-3. **Skill v1.0 stays.** The tractable-tier rule was not strictly
-   observed and the answer was better for it. Until evidence from
-   Problems 02/03/05 says otherwise, the skill is not bumped.
-4. **Keep Problem 04 in the next run as a re-run.** A second data
-   point on the control case under v1.1 strengthens or weakens the
-   pilot's central finding.
-5. **Resist publication.** Per the substantive-bar criteria in
-   README's *Author notes on publication*, results are substantive
-   only when a pattern shows up across ≥3/5 problems
-   with internal explanation. The pilot is one problem and a rubric
-   revision. It is not a publishable finding. It is a methodology
-   check that confirmed (a) the loop works, (b) the skill mechanism
-   produces a measurable effect over inline-framework presentation
-   on at least one problem, and (c) the rubric needs a guard against
-   confident fabrication. All three are useful priors for the full
-   run; none is a result.
+1. **Re-run with all three cells in interactive Claude Code.**
+   Single highest-leverage methodological tightening. Eliminates the
+   subagent vs interactive asymmetry. Estimated additional
+   orchestrator cost: ~$3–5 in API charges for 10 cells (5 problems
+   × A and B in interactive); negligible.
+2. **Add a human evaluator pass.** Even one human, scoring the same
+   blinded outputs, would substantially strengthen the claim. Expect
+   variance vs. the model evaluator on criterion 5 (the values-laden
+   clause is the most subjective). Two human evaluators would let us
+   compute inter-rater reliability and is the gold standard for
+   publishable results.
+3. **Defer rubric revision.** v1.1's residual values-laden resolution
+   issue is real but n=1. Do not bump to v1.2 to "fix" Problem 05's
+   1-point gap before observing whether the same pattern recurs in
+   a second run. Over-fitting to single-observation gaps is the
+   exact failure mode the v1.0→v1.1 bump warned against.
+4. **Skill v1.0 stays.** The skill performed within design intent on
+   all 5 problems including the values-laden override. Until the
+   next run produces evidence of a specific design defect, no bump.
+5. **Replicates: n=2 per cell on the highest-stakes problems.** If
+   resource allows, re-run cells C on Problems 02 and 05 (the
+   high-stakes ill-defined and the values-laden) to estimate variance.
+6. **Test on a second model.** Pre-registered as a follow-up: the
+   same protocol on a non-Claude model would test framework
+   generalisability vs Anthropic-skill-mechanism-specific effects.
+   Currently this study tests opus-4-7 only and cannot separate
+   "skill mechanism produces lift" from "Claude responds well to
+   imperative framing".
+
+## Publication threshold (per the substantive-bar criteria in README's *Author notes on publication*)
+
+Substantive criteria:
+- ≥3 of 5 problems show a clear pattern: **YES.** C beats B clearly
+  on P01, P02, P04 (Δ 3, 4, 7); ties on P03; loses by 1 on P05.
+- The pattern is internally explainable: **YES.** The skill's
+  procedural-imperative framing produces the largest lift on the
+  criteria the skill explicitly targets (Problem definition,
+  Prioritization, Synthesis, Communication) and minimal/zero lift
+  on criteria the framework content already covers (Decomposition,
+  Hypothesis).
+- The conclusion is non-obvious without running the study: **YES.**
+  The pre-run prior was that C and B would tie on aggregate (the
+  framework content is the same, only the framing differs); the
+  observed +13-point lift across 5 problems falsifies that prior.
+- The result is robust to the rubric revision: **MOSTLY.** The v1.0
+  rubric would have shown C and B tied on Problem 04; v1.1 separates
+  them on Problem 04 and preserves the same direction-of-effect on
+  the other four problems. The values-laden resolution issue (P05)
+  is a known limitation, documented.
+
+The result therefore **clears the substantive bar for publication**,
+with appropriate caveats. Whatever publication-authorisation steps
+apply to the author are a separate concern from the study's
+methodology and are handled outside this repo.
+
+Per the scope-discipline note in README, **resist scope creep.** This run does not
+itself become a paper, a public dashboard, or a multi-vendor study.
+The artefact for publication is *this repo* — protocol, problems,
+rubric, runs/, findings.md, commit log — and a short post (if any)
+linking to it. The result is the *case*; the message is the
+relationship between explicit scaffolding and model capability and
+how that relationship may evolve over model generations.

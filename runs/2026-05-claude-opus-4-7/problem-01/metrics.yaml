@@ -1,0 +1,61 @@
+# Per-cell objective metrics. One block per condition.
+
+problem_id: "01"
+
+condition_A:
+  input_tokens: null            # subagent telemetry exposes total only
+  output_tokens: null
+  total_tokens: 15795
+  wall_time_seconds: 33.879
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Run via Claude Code general-purpose subagent, model "opus" (resolves
+    to claude-opus-4-7). 0 tool uses recorded — agent respected
+    "do not read files / do not run commands" constraint.
+
+condition_B:
+  input_tokens: null
+  output_tokens: null
+  total_tokens: 16807
+  wall_time_seconds: 48.616
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Subagent + paraphrased seven-steps framework reference inline.
+    0 tool uses. Δ vs A: +1012 total tokens (≈ framework reference cost).
+
+condition_C:
+  # Numbers from /cost (opus-4-7 attribution only; Haiku is overhead).
+  input_tokens: 437
+  output_tokens: 4900
+  cache_read_tokens: 72800
+  cache_write_tokens: 21000
+  total_tokens: 99137           # 437 + 4900 + 72800 + 21000
+  cost_usd: 0.2918
+  wall_time_seconds: 87         # "Brewed for 1m 27s" (model-only)
+  api_duration_seconds: 90
+  session_wall_seconds: 113     # incl. session setup overhead
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: |
+    Interactive Claude Code in /tmp/bps-study-condition-C/. Skill hash
+    matches pre-registration v1.0. SKILL TRIGGERED: confirmed by UI
+    indicator "Skill(bulletproof-problem-solving) Successfully loaded
+    skill". Cost profile near-identical to P04 cell C (within ~$0.002),
+    consistent with the cache layer being dominant and stable across
+    problems. Output (4.9k tokens) likely includes server-side thinking
+    blocks; the visible response is ~6 KB markdown.
+
+# IMPORTANT
+# - input_tokens for condition C will include the SKILL.md payload. This is
+#   expected. Report total_tokens as the comparable metric for "cost", and
+#   output_tokens for "production".
+# - wall_time_seconds is sensitive to network and load; treat as indicative
+#   only unless multiple replicates are available.
+# - Conditions A and B run via Claude Code subagents; their telemetry
+#   exposes only total_tokens. Condition C runs via interactive Claude
+#   Code where /cost provides the breakdown.
