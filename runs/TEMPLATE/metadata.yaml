@@ -1,0 +1,34 @@
+# Run metadata template — copy and fill before running
+
+run_id: "YYYY-MM-<model-id>"
+model:
+  provider: "anthropic"     # or other
+  name: ""                  # e.g., claude-opus-4-7
+  exact_string: ""          # the API model string, where applicable
+  client: ""                # claude.ai | claude-code | api | other
+  client_version: ""
+date_started: "YYYY-MM-DD"
+date_completed: "YYYY-MM-DD"
+orchestrator: ""            # name or pseudonym
+evaluator: ""               # name or pseudonym; must differ from orchestrator
+                            # OR be a separate session of Claude in blind mode
+
+skill_version: "v1.0"       # the skill/SKILL.md version used
+rubric_version: "v1.0"
+protocol_version: "v1.0"
+problem_set_version: "v0.1"
+
+# Hashes lock the inputs at run time so future readers can verify nothing
+# changed retroactively. Compute with: sha256sum <file>
+hashes:
+  skill_md: ""
+  rubric_md: ""
+  protocol_md: ""
+  problems_dir: ""          # hash of concatenated problem files
+
+deviations_from_protocol: |
+  None.
+  (If anything deviates from PROTOCOL.md, document it here precisely.)
+
+notes: |
+  (Free-text observations from the orchestrator.)

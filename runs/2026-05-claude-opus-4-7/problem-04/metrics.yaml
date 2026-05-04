@@ -1,0 +1,40 @@
+# Per-cell objective metrics. One block per condition.
+
+problem_id: "XX"
+
+condition_A:
+  input_tokens:
+  output_tokens:
+  total_tokens:
+  wall_time_seconds:
+  turns: 1                    # number of model turns in the session
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: ""
+
+condition_B:
+  input_tokens:
+  output_tokens:
+  total_tokens:
+  wall_time_seconds:
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: ""
+
+condition_C:
+  input_tokens:
+  output_tokens:
+  total_tokens:
+  wall_time_seconds:
+  turns: 1
+  clarifications_asked: 0
+  clarifications_answered: 0
+  notes: ""
+
+# IMPORTANT
+# - input_tokens for condition C will include the SKILL.md payload. This is
+#   expected. Report total_tokens as the comparable metric for "cost", and
+#   output_tokens for "production".
+# - wall_time_seconds is sensitive to network and load; treat as indicative
+#   only unless multiple replicates are available.

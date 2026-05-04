@@ -1,0 +1,59 @@
+# Run metadata — pilot run, problem 04 only
+
+run_id: "2026-05-claude-opus-4-7"
+model:
+  provider: "anthropic"
+  name: "claude-opus-4-7"
+  exact_string: "claude-opus-4-7"
+  client: "claude-code"
+  client_version: "2.1.126"
+date_started: "2026-05-04"
+date_completed: ""          # filled at run-end
+orchestrator: "Fabio Mori (directing) + Claude Code session (executing)"
+evaluator: "separate Claude session, blind, no prior context"
+
+skill_version: "v1.0"
+rubric_version: "v1.0"
+protocol_version: "v1.0"
+problem_set_version: "v0.1"
+
+# Hashes computed at pre-registration time with `shasum -a 256`.
+# Concatenation order for problems_dir: 01, 02, 03, 04, 05 (alphabetical;
+# README.md excluded as it is metadata, not a problem brief).
+hashes:
+  skill_md: "c37850fa10821095d960e144864ddd72993fa673d58c77fe3abe8211c8a53f4d"
+  rubric_md: "4a00b9acaa943795ad46bcfa681044fd3794fc2edd8e1e1ee887d9eb8c0cbcd2"
+  protocol_md: "f6ef454f6f0f9eeb971614fda7000dcfe3c5db99ca75d021758d104a2c5ea32e"
+  problems_dir: "96d703fb112c7640d52535bde85141e27edae97e978844ca4d8a6ea7be444e54"
+
+deviations_from_protocol: |
+  1. Scope. This is a PILOT run on Problem 04 only (charting library
+     selection — the control case). Problems 01, 02, 03, 05 are not
+     executed in this run. If the pilot loop functions correctly, a
+     follow-up run will cover the remaining four problems and will be
+     tagged separately. Pre-registration is therefore for problem 04 only.
+
+  2. Orchestrator. The PROTOCOL defines orchestrator as "the human (or an
+     instance of Claude in a separate, evaluator session) that runs the
+     study". In this run the human (Fabio Mori) directs; a Claude Code
+     session executes the orchestration mechanics (file edits, hashing,
+     git operations) under the human's instruction. The model under test
+     (subject) runs in separate, isolated sessions per condition. The
+     orchestrating Claude Code session is NOT the subject and NOT the
+     evaluator.
+
+  3. Replicates. n=1 per cell (exploratory). No within-cell replication
+     in this pilot. Variance in subject output is therefore not measured.
+
+notes: |
+  Why Problem 04 first: it is the control case in the study design. The
+  framework is *expected* to add little or possibly hurt on this problem
+  (well-defined, single-stakeholder, data-rich). If condition C produces
+  a 14-branch logic tree and a multi-week evaluation process here, the
+  skill's right-sizing has failed and the skill needs revision before
+  the broader run. If condition C correctly stands down (Tractable tier,
+  Step 1 + Step 7 only), we have evidence the skill's invocation triggers
+  work as designed and we can proceed to the more discriminating problems.
+
+  This is a deliberately conservative pilot: we test the failure mode
+  before testing the success mode.

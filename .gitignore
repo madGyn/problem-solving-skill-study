@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python (in case scripts are added later)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Node (in case scripts are added later)
+node_modules/
+
+# Run artefacts that should not be committed
+runs/*/raw-transcripts/      # if you keep large raw exports separately
+runs/*/.cache/
+
+# But keep TEMPLATE
+!runs/TEMPLATE/
+!runs/TEMPLATE/**
